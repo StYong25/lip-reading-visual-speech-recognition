@@ -1,4 +1,5 @@
 """
+--not using anymore
 Offline GRID preprocessing pipeline.
 
 Reads the CSV manifest produced by data-parser.py, decodes each video at a
