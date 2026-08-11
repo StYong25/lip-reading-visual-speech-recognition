@@ -1,0 +1,18 @@
+{
+  "video_path": "C:\\fyp\\dataset\\raw\\s1\\video\\mpg_6000\\bbaf2n.mpg",
+  "frame_index": 41,
+  "saved_index": 41,
+  "target_fps": 25,
+  "imgsz": 320,
+  "label": "person",
+  "roi_shape": [
+    192,
+    368,
+    3
+  ],
+  "tensor_shape": [
+    64,
+    64
+  ],
+  "tensor_dtype": "float32"
+}
