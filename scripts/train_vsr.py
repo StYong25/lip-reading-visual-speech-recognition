@@ -14,6 +14,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
+from datetime import datetime
 from torch import nn
 from torch.utils.data import DataLoader, Dataset
 
@@ -315,7 +316,8 @@ def train_model(args):
 	criterion = nn.CrossEntropyLoss()
 	best_val_loss = float("inf")
 	patience_left = args.patience
-	output_dir = Path(args.output_dir)
+	timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+	output_dir = Path(args.output_dir) / timestamp
 	output_dir.mkdir(parents=True, exist_ok=True)
 
 	for epoch in range(1, args.epochs + 1):

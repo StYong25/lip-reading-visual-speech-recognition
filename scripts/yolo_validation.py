@@ -1,3 +1,5 @@
+import csv
+import argparse
 from pathlib import Path
 import json
 import cv2
@@ -6,6 +8,15 @@ from ultralytics import YOLO
 
 
 MOUTH_LABELS = {"mouth", "mouth_open", "mouth_roi", "lip", "lips"}
+DEFAULT_MANIFEST = Path("C:/fyp/dataset/raw/grid_manifest.csv")
+DEFAULT_OUTPUT_DIR = Path("C:/fyp/yolo_validation_output")
+
+
+def read_manifest(manifest_path, split=None):
+    with open(manifest_path, "r", newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if split is None or row.get("split") == split:
+                yield row
 
 
 def clamp(value, low, high):
@@ -123,7 +134,7 @@ def normalize_roi(roi):
     return normalized, resized
 
 
-def validate_video(video_path, weights_path, out_dir, target_fps=25, imgsz=320, max_frames=None):
+def validate_video(video_path, weights_path, out_dir, target_fps=25, imgsz=320, max_frames=None, model=None, verbose=True):
     video_path = Path(video_path)
     out_dir = Path(out_dir)
     boxes_dir = out_dir / "boxes"
@@ -135,9 +146,11 @@ def validate_video(video_path, weights_path, out_dir, target_fps=25, imgsz=320, 
     tensors_dir.mkdir(parents=True, exist_ok=True)
     meta_dir.mkdir(parents=True, exist_ok=True)
 
-    model = YOLO(str(weights_path))
+    if model is None:
+        model = YOLO(str(weights_path))
 
-    print("YOLO class names:", model.names)
+    if verbose:
+        print("YOLO class names:", model.names)
 
     cap = cv2.VideoCapture(str(video_path))
     if not cap.isOpened():
@@ -219,24 +232,115 @@ def validate_video(video_path, weights_path, out_dir, target_fps=25, imgsz=320, 
     if stacked_tensors is not None:
         np.save(out_dir / "video_tensor.npy", stacked_tensors)
 
-    print("\nValidation summary")
-    print("------------------")
-    print(f"Total sampled frames: {total}")
-    print(f"Detected mouth frames: {detected}")
-    print(f"Fallback frames: {fallback}")
-    print(f"Detection rate: {detection_rate:.3f}")
-    print(f"Fallback rate:   {fallback_rate:.3f}")
-    if stacked_tensors is not None:
-        print(f"Tensor shape:    {stacked_tensors.shape}")
-    print(f"Saved to: {out_dir}")
+    summary = {
+        "video_path": str(video_path),
+        "output_dir": str(out_dir),
+        "total_sampled_frames": total,
+        "detected_mouth_frames": detected,
+        "fallback_frames": fallback,
+        "detection_rate": detection_rate,
+        "fallback_rate": fallback_rate,
+        "tensor_shape": list(stacked_tensors.shape) if stacked_tensors is not None else None,
+    }
+
+    if verbose:
+        print("\nValidation summary")
+        print("------------------")
+        print(f"Total sampled frames: {total}")
+        print(f"Detected mouth frames: {detected}")
+        print(f"Fallback frames: {fallback}")
+        print(f"Detection rate: {detection_rate:.3f}")
+        print(f"Fallback rate:   {fallback_rate:.3f}")
+        if stacked_tensors is not None:
+            print(f"Tensor shape:    {stacked_tensors.shape}")
+        print(f"Saved to: {out_dir}")
+
+    return summary
+
+
+def validate_manifest(manifest_path, weights_path, out_dir, split="val", target_fps=25, imgsz=320, max_frames=None, limit=None):
+    out_dir = Path(out_dir)
+    model = YOLO(str(weights_path))
+
+    if not any(True for _ in read_manifest(manifest_path, split=split)):
+        raise RuntimeError(f"No rows found for split={split} in {manifest_path}")
+
+    overall = {
+        "split": split,
+        "manifest_path": str(manifest_path),
+        "output_dir": str(out_dir),
+        "videos": [],
+        "total_sampled_frames": 0,
+        "detected_mouth_frames": 0,
+        "fallback_frames": 0,
+    }
+
+    processed = 0
+    for row in read_manifest(manifest_path, split=split):
+        if limit is not None and processed >= limit:
+            break
+
+        source_video = Path(row["video_path"])
+        video_out_dir = out_dir / split / row["speaker_id"] / source_video.stem
+        summary = validate_video(
+            source_video,
+            weights_path,
+            video_out_dir,
+            target_fps=target_fps,
+            imgsz=imgsz,
+            max_frames=max_frames,
+            model=model,
+            verbose=False,
+        )
+        summary["speaker_id"] = row["speaker_id"]
+        summary["split"] = row["split"]
+        overall["videos"].append(summary)
+        overall["total_sampled_frames"] += summary["total_sampled_frames"]
+        overall["detected_mouth_frames"] += summary["detected_mouth_frames"]
+        overall["fallback_frames"] += summary["fallback_frames"]
+        processed += 1
+
+    total_frames = overall["total_sampled_frames"]
+    overall["detection_rate"] = overall["detected_mouth_frames"] / total_frames if total_frames else 0.0
+    overall["fallback_rate"] = overall["fallback_frames"] / total_frames if total_frames else 0.0
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    with open(out_dir / f"{split}_summary.json", "w", encoding="utf-8") as handle:
+        json.dump(overall, handle, indent=2)
+
+    print(f"Validated {processed} {split} videos")
+    print(f"Total sampled frames: {overall['total_sampled_frames']}")
+    print(f"Detected mouth frames: {overall['detected_mouth_frames']}")
+    print(f"Fallback frames: {overall['fallback_frames']}")
+    print(f"Detection rate: {overall['detection_rate']:.3f}")
+    print(f"Fallback rate:   {overall['fallback_rate']:.3f}")
+    print(f"Summary written to: {out_dir / f'{split}_summary.json'}")
+
+    return overall
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Validate GRID videos with YOLO mouth ROI extraction across a manifest split.")
+    parser.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST, help="Path to grid_manifest.csv")
+    parser.add_argument("--weights", type=Path, default=Path("C:/fyp/yolov8n.pt"), help="YOLO weights file")
+    parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR, help="Directory for validation outputs")
+    parser.add_argument("--split", type=str, default="val", help="Manifest split to validate")
+    parser.add_argument("--target-fps", type=int, default=25, help="Frame sampling rate")
+    parser.add_argument("--imgsz", type=int, default=320, help="YOLO inference image size")
+    parser.add_argument("--max-frames", type=int, default=None, help="Optional cap on frames per video")
+    parser.add_argument("--limit", type=int, default=None, help="Optional cap on number of videos to validate")
+    return parser.parse_args()
 
 
 if __name__ == "__main__":
-    validate_video(
-        video_path="C:/fyp/dataset/raw/s1/video/mpg_6000/bbaf2n.mpg",
-        weights_path="C:/fyp/yolov8n.pt",
-        out_dir="C:/fyp/yolo_validation_output",
-        target_fps=25,
-        imgsz=320,
-        max_frames=50,
+    args = parse_args()
+    validate_manifest(
+        manifest_path=args.manifest,
+        weights_path=args.weights,
+        out_dir=args.output_dir,
+        split=args.split,
+        target_fps=args.target_fps,
+        imgsz=args.imgsz,
+        max_frames=args.max_frames,
+        limit=args.limit,
     )

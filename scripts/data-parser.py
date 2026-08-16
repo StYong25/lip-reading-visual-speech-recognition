@@ -44,8 +44,8 @@ def parse_align_file(align_path):
             parts = line.strip().split()
             if len(parts) ==0:
                 continue
-            if parts[2] == "sil":
-                continue #skip silence
+            if parts[2].lower() in {"sil", "sp", "spn"}:
+                continue #skip silence and short pauses
 
             word = normalize_word(parts[2])
             tokens.append(word)
