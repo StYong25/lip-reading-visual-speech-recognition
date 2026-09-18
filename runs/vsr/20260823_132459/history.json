@@ -1,0 +1,194 @@
+[
+  {
+    "epoch": 1,
+    "learning_rate": 0.001,
+    "train_loss": 2.269152615613182,
+    "train_word_accuracy": 0.19115680374456703,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.2526579739217653,
+      "color": 0.2608826479438315,
+      "preposition": 0.24383149448345035,
+      "letter": 0.04012036108324975,
+      "digit": 0.09719157472417252,
+      "adverb": 0.2522567703109328
+    },
+    "validation": {
+      "loss": 2.1741062133650444,
+      "word_accuracy": 0.19240624272070814,
+      "balanced_token_accuracy": 0.15743465848037652,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8075937572792918,
+      "cer": 0.6421615030404159,
+      "inference_ms": 197.67321582793213,
+      "per_token_accuracy": {
+        "command": 0.26275331935709295,
+        "color": 0.2578616352201258,
+        "preposition": 0.24737945492662475,
+        "letter": 0.0363382250174703,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2501747030048917
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "learning_rate": 0.001,
+    "train_loss": 2.215928559843731,
+    "train_word_accuracy": 0.19028752925442996,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.24894684052156468,
+      "color": 0.2506519558676028,
+      "preposition": 0.25526579739217653,
+      "letter": 0.03891675025075226,
+      "digit": 0.09658976930792378,
+      "adverb": 0.2513540621865597
+    },
+    "validation": {
+      "loss": 2.1524790414640904,
+      "word_accuracy": 0.19129979035639413,
+      "balanced_token_accuracy": 0.15997776903376879,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8087002096436059,
+      "cer": 0.5984565276685867,
+      "inference_ms": 145.7452372112767,
+      "per_token_accuracy": {
+        "command": 0.26275331935709295,
+        "color": 0.24109014675052412,
+        "preposition": 0.25157232704402516,
+        "letter": 0.041928721174004195,
+        "digit": 0.10027952480782669,
+        "adverb": 0.2501747030048917
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "learning_rate": 0.001,
+    "train_loss": 2.1843403814788327,
+    "train_word_accuracy": 0.18946840521564695,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.2509528585757272,
+      "color": 0.25285857572718157,
+      "preposition": 0.24332998996990973,
+      "letter": 0.037111334002006016,
+      "digit": 0.10200601805416248,
+      "adverb": 0.2505516549648947
+    },
+    "validation": {
+      "loss": 2.1363983949025473,
+      "word_accuracy": 0.19316328907523875,
+      "balanced_token_accuracy": 0.15782724381602062,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8068367109247613,
+      "cer": 0.5969643974521476,
+      "inference_ms": 129.2836985672524,
+      "per_token_accuracy": {
+        "command": 0.2676450034940601,
+        "color": 0.2578616352201258,
+        "preposition": 0.24737945492662475,
+        "letter": 0.0363382250174703,
+        "digit": 0.09958071278825996,
+        "adverb": 0.2501747030048917
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "learning_rate": 0.001,
+    "train_loss": 2.162279192638493,
+    "train_word_accuracy": 0.18981945837512537,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.2498495486459378,
+      "color": 0.2445336008024072,
+      "preposition": 0.24914744232698094,
+      "letter": 0.03871614844533601,
+      "digit": 0.09949849548645938,
+      "adverb": 0.2571715145436309
+    },
+    "validation": {
+      "loss": 2.1369294913643144,
+      "word_accuracy": 0.1815746564174237,
+      "balanced_token_accuracy": 0.1504788183236678,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8184253435825762,
+      "cer": 0.5862948641840615,
+      "inference_ms": 138.19018619831888,
+      "per_token_accuracy": {
+        "command": 0.21278825995807127,
+        "color": 0.24109014675052412,
+        "preposition": 0.24947589098532494,
+        "letter": 0.0363382250174703,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2498252969951083
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "learning_rate": 0.0005,
+    "train_loss": 2.156743579738238,
+    "train_word_accuracy": 0.18828151120026748,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.24663991975927782,
+      "color": 0.24704112337011033,
+      "preposition": 0.24312938816449348,
+      "letter": 0.03761283851554664,
+      "digit": 0.09749247743229689,
+      "adverb": 0.2577733199598796
+    },
+    "validation": {
+      "loss": 2.119562934946131,
+      "word_accuracy": 0.19065921267179128,
+      "balanced_token_accuracy": 0.15950725779853125,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8093407873282087,
+      "cer": 0.6643027901230606,
+      "inference_ms": 159.8228444804123,
+      "per_token_accuracy": {
+        "command": 0.26275331935709295,
+        "color": 0.23969252271139063,
+        "preposition": 0.24947589098532494,
+        "letter": 0.041928721174004195,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2501747030048917
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "learning_rate": 0.0005,
+    "train_loss": 2.1434164447554855,
+    "train_word_accuracy": 0.18985289200936142,
+    "train_sentence_accuracy": 0.0,
+    "train_per_token_accuracy": {
+      "command": 0.2522567703109328,
+      "color": 0.2493480441323972,
+      "preposition": 0.2550651955867603,
+      "letter": 0.04282848545636911,
+      "digit": 0.09598796389167502,
+      "adverb": 0.2436308926780341
+    },
+    "validation": {
+      "loss": 2.1120801333528063,
+      "word_accuracy": 0.19456091311437224,
+      "balanced_token_accuracy": 0.16103840403978012,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8054390868856278,
+      "cer": 0.5719672052240602,
+      "inference_ms": 124.2689665273199,
+      "per_token_accuracy": {
+        "command": 0.2676450034940601,
+        "color": 0.2578616352201258,
+        "preposition": 0.25157232704402516,
+        "letter": 0.04018169112508735,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2501747030048917
+      }
+    }
+  }
+]

@@ -1,0 +1,4 @@
+experiment,loss,word_accuracy,word_accuracy_source,balanced_token_accuracy,sentence_accuracy,character_accuracy,wer,cer,inference_ms,metrics_file,evaluated_checkpoint
+baseline,11.207651,0.833333,derived as 1 - WER,,0.000000,0.947368,0.166667,0.052632,111.402600,C:\fyp\runs\experiments\baseline\metrics.json,
+vulnerability,11.207651,0.833333,derived as 1 - WER,,0.000000,0.947368,0.166667,0.052632,76.096200,C:\fyp\runs\experiments\vulnerability\metrics.json,
+robustness,11.130692,0.166667,derived as 1 - WER,,0.000000,0.263158,0.833333,0.736842,169.932200,C:\fyp\runs\experiments\robustness\metrics.json,

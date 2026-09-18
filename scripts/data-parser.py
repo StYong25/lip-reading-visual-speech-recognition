@@ -22,7 +22,7 @@ COMMANDS = ["bin", "lay", "place", "set"]
 COLORS = ["blue", "green", "red", "white"]
 PREPOSITIONS = ["at", "by", "in", "with"]
 LETTERS = [chr(c) for c in range(ord('A'), ord('Z')+1) if chr(c) != 'W']  # exclude 'W' per spec
-DIGITS = [str(d) for d in range(0,10)] + ["now"]
+DIGITS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"]
 ADVERBS = ["again", "now", "please", "soon"]
 
 
@@ -49,14 +49,8 @@ def parse_align_file(align_path):
 
             word = normalize_word(parts[2])
             tokens.append(word)
-        
-        #Expect exact 6 tokens per GRID spec: Command, Color, Preposition, Letter, Digit, Adverb
-        if len(tokens) >= 6:
-            seq = tokens[:6] 
-        else:
-            #try to salvage by padding 
-            seq = tokens + [""] * (6 - len(tokens))
-        return seq
+        # Reject malformed alignments instead of silently truncating or padding labels.
+        return tokens if len(tokens) == 6 else []
 
 def speaker_from_filename(path_str):
     p = Path(path_str)
@@ -100,8 +94,15 @@ def find_align_path(video_path):
     return None
 
 def is_valid_seq(seq):
-    # Basic checks: map into allowed vocab (relaxed: we accept variants like 'two' if map needed later)
-    return len(seq) == 6 and all(tok != "" for tok in seq)
+    vocabularies = [
+        set(COMMANDS),
+        set(COLORS),
+        set(PREPOSITIONS),
+        {letter.lower() for letter in LETTERS},
+        set(DIGITS),
+        set(ADVERBS),
+    ]
+    return len(seq) == 6 and all(token in vocabulary for token, vocabulary in zip(seq, vocabularies))
 
 def build_manifest(grid_root=GRID_ROOT, out_csv = OUT_MANIFEST, seed=SEED):
     records = []

@@ -1,0 +1,37 @@
+{
+  "evaluation": "baseline_blur",
+  "checkpoint": "C:\\fyp\\runs\\vsr\\20260824_025043\\best_balanced_accuracy.pt",
+  "sample_count": 2382,
+  "unique_utterance_count": 2382,
+  "loss": 1.9467011938367342,
+  "word_accuracy": 0.6821998320738875,
+  "balanced_token_accuracy": 0.6701942857178599,
+  "sentence_accuracy": 0.15659109991603695,
+  "wer": 0.3178001679261125,
+  "cer": 0.20614557326675628,
+  "inference_ms": 224.20632871566536,
+  "per_token_accuracy": {
+    "command": 0.7691015952980689,
+    "color": 0.7879932829554995,
+    "preposition": 0.6288832913518052,
+    "letter": 0.45885810243492864,
+    "digit": 0.6448362720403022,
+    "adverb": 0.8035264483627204
+  },
+  "per_token_correct": {
+    "command": 1832,
+    "color": 1877,
+    "preposition": 1498,
+    "letter": 1093,
+    "digit": 1536,
+    "adverb": 1914
+  },
+  "prediction_unique_counts": {
+    "command": 4,
+    "color": 4,
+    "preposition": 4,
+    "letter": 25,
+    "digit": 10,
+    "adverb": 4
+  }
+}

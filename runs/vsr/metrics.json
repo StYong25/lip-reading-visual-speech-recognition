@@ -1,8 +1,0 @@
-{
-  "loss": 11.167869567871094,
-  "sequence_accuracy": 0.0,
-  "wer": 1.0,
-  "cer": 0.9236842105263158,
-  "sentence_accuracy": 0.0,
-  "inference_ms": 85.2609499997925
-}

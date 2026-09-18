@@ -1,0 +1,25 @@
+{
+  "loss": 3.616740650145932,
+  "word_accuracy": 0.48514320365705754,
+  "balanced_token_accuracy": 0.47130157432103403,
+  "sentence_accuracy": 0.09445843828715365,
+  "wer": 0.5148567963429425,
+  "cer": 0.3549836758210102,
+  "inference_ms": 120.50163448079438,
+  "per_token_accuracy": {
+    "command": 0.5604534005037783,
+    "color": 0.5765463196193675,
+    "preposition": 0.47621046739434647,
+    "letter": 0.285194514413658,
+    "digit": 0.4254128183599216,
+    "adverb": 0.5870417016512735
+  },
+  "prediction_unique_counts": {
+    "command": 4,
+    "color": 4,
+    "preposition": 4,
+    "letter": 25,
+    "digit": 10,
+    "adverb": 4
+  }
+}

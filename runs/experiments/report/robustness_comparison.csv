@@ -1,0 +1,6 @@
+metric,direction,vulnerability,robustness,robustness_minus_vulnerability,improvement
+Word accuracy,higher is better,0.833333,0.166667,-0.666667,-0.666667
+Sentence accuracy,higher is better,0.000000,0.000000,0.000000,0.000000
+Character accuracy,higher is better,0.947368,0.263158,-0.684211,-0.684211
+WER,lower is better,0.166667,0.833333,0.666667,-0.666667
+CER,lower is better,0.052632,0.736842,0.684211,-0.684211

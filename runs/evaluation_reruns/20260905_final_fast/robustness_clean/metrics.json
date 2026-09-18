@@ -1,0 +1,37 @@
+{
+  "evaluation": "robustness_clean",
+  "checkpoint": "C:\\fyp\\runs\\experiments_fixed\\robustness\\best_joint_accuracy.pt",
+  "sample_count": 2382,
+  "unique_utterance_count": 2382,
+  "loss": 0.9761279195947471,
+  "word_accuracy": 0.7586062132661628,
+  "balanced_token_accuracy": 0.7471003707317019,
+  "sentence_accuracy": 0.2225020990764064,
+  "wer": 0.2413937867338371,
+  "cer": 0.14075283272517763,
+  "inference_ms": 205.03594395454337,
+  "per_token_accuracy": {
+    "command": 0.8387909319899244,
+    "color": 0.864399664147775,
+    "preposition": 0.7279596977329975,
+    "letter": 0.5226700251889169,
+    "digit": 0.7099076406381192,
+    "adverb": 0.8879093198992444
+  },
+  "per_token_correct": {
+    "command": 1998,
+    "color": 2059,
+    "preposition": 1734,
+    "letter": 1245,
+    "digit": 1691,
+    "adverb": 2115
+  },
+  "prediction_unique_counts": {
+    "command": 4,
+    "color": 4,
+    "preposition": 4,
+    "letter": 25,
+    "digit": 10,
+    "adverb": 4
+  }
+}

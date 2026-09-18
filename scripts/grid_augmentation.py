@@ -8,6 +8,7 @@ dataset with blur, dimming, and Gaussian-noise variants.
 
 import argparse
 import json
+import zlib
 from pathlib import Path
 
 import cv2
@@ -15,8 +16,9 @@ import numpy as np
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
-DEFAULT_INPUT_DIR = ROOT_DIR / "dataset" / "processed"
-DEFAULT_OUTPUT_DIR = ROOT_DIR / "dataset" / "augmented"
+DEFAULT_INPUT_DIR = ROOT_DIR / "dataset" / "processed_mediapipe_p25_trimmed"
+DEFAULT_OUTPUT_DIR = ROOT_DIR / "dataset" / "augmented_mediapipe_p25_trimmed"
+AUGMENTATION_VERSION = 2
 
 
 def iter_tensor_files(input_dir):
@@ -49,12 +51,7 @@ def augment_blur(frames):
 
 
 def augment_dim(frames):
-	output = []
-	for frame in frames:
-		uint8_frame = to_uint8(frame)
-		dimmed = cv2.convertScaleAbs(uint8_frame, alpha=0.55, beta=-35)
-		output.append(to_float(dimmed))
-	return np.stack(output, axis=0)
+	return np.clip(frames.astype(np.float32) * 0.55 - (35.0 / 255.0), 0.0, 1.0)
 
 
 def augment_noise(frames, seed=1337):
@@ -67,8 +64,8 @@ def augment_noise(frames, seed=1337):
 	return np.stack(output, axis=0)
 
 
-def output_paths(output_dir, input_path):
-	relative = input_path.relative_to(DEFAULT_INPUT_DIR)
+def output_paths(input_dir, output_dir, input_path):
+	relative = input_path.relative_to(input_dir)
 	base_dir = Path(output_dir) / relative.parent
 	base_dir.mkdir(parents=True, exist_ok=True)
 	return {
@@ -94,9 +91,9 @@ def augment_directory(input_dir=DEFAULT_INPUT_DIR, output_dir=DEFAULT_OUTPUT_DIR
 		variants = {
 			"blur": augment_blur(frames),
 			"dim": augment_dim(frames),
-			"noise": augment_noise(frames),
+			"noise": augment_noise(frames, seed=zlib.crc32(str(tensor_path).encode("utf-8"))),
 		}
-		paths = output_paths(output_dir, tensor_path)
+		paths = output_paths(Path(input_dir), output_dir, tensor_path)
 
 		for name, array in variants.items():
 			np.save(paths[name], array.astype(np.float32))
@@ -104,6 +101,7 @@ def augment_directory(input_dir=DEFAULT_INPUT_DIR, output_dir=DEFAULT_OUTPUT_DIR
 		with open(paths["meta"], "w", encoding="utf-8") as handle:
 			json.dump(
 				{
+					"augmentation_version": AUGMENTATION_VERSION,
 					"source_tensor": str(tensor_path),
 					"output_variants": {key: str(path) for key, path in paths.items() if key != "meta"},
 					"shape": list(frames.shape),
@@ -118,6 +116,19 @@ def augment_directory(input_dir=DEFAULT_INPUT_DIR, output_dir=DEFAULT_OUTPUT_DIR
 		print(f"augmented {tensor_path} -> {paths['blur'].parent}")
 
 	print(f"Augmented {processed} tensors.")
+	manifest_path = Path(output_dir) / "_augmentation_manifest.json"
+	manifest_path.parent.mkdir(parents=True, exist_ok=True)
+	with open(manifest_path, "w", encoding="utf-8") as handle:
+		json.dump(
+			{
+				"augmentation_version": AUGMENTATION_VERSION,
+				"input_dir": str(input_dir),
+				"processed_tensors": processed,
+				"complete": limit is None,
+			},
+			handle,
+			indent=2,
+		)
 	return processed
 
 

@@ -1,0 +1,321 @@
+[
+  {
+    "epoch": 10,
+    "train_loss": 2.1165624073180656,
+    "validation": {
+      "loss": 2.1105439134780384,
+      "word_accuracy": 0.18273934311670162,
+      "balanced_token_accuracy": 0.15430217538631508,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8172606568832984,
+      "cer": 0.6578048036966323,
+      "inference_ms": 113.71104657579787,
+      "per_token_accuracy": {
+        "command": 0.21278825995807127,
+        "color": 0.23969252271139063,
+        "preposition": 0.25157232704402516,
+        "letter": 0.041928721174004195,
+        "digit": 0.10027952480782669,
+        "adverb": 0.2501747030048917
+      },
+      "prediction_unique_counts": {
+        "command": 1,
+        "color": 1,
+        "preposition": 1,
+        "letter": 1,
+        "digit": 1,
+        "adverb": 1
+      }
+    }
+  },
+  {
+    "epoch": 11,
+    "train_loss": 2.1162623633412925,
+    "validation": {
+      "loss": 2.1108123772965706,
+      "word_accuracy": 0.19357092941998602,
+      "balanced_token_accuracy": 0.1581968411853968,
+      "sentence_accuracy": 0.0,
+      "wer": 0.806429070580014,
+      "cer": 0.5636241115407448,
+      "inference_ms": 85.29355136254814,
+      "per_token_accuracy": {
+        "command": 0.2676450034940601,
+        "color": 0.2578616352201258,
+        "preposition": 0.24947589098532494,
+        "letter": 0.0363382250174703,
+        "digit": 0.10027952480782669,
+        "adverb": 0.2498252969951083
+      },
+      "prediction_unique_counts": {
+        "command": 1,
+        "color": 1,
+        "preposition": 1,
+        "letter": 1,
+        "digit": 1,
+        "adverb": 1
+      }
+    }
+  },
+  {
+    "epoch": 12,
+    "train_loss": 2.115779054140973,
+    "validation": {
+      "loss": 2.111772179187052,
+      "word_accuracy": 0.19456091311437224,
+      "balanced_token_accuracy": 0.16160321199515795,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8054390868856278,
+      "cer": 0.583085981998171,
+      "inference_ms": 94.00321233411412,
+      "per_token_accuracy": {
+        "command": 0.2676450034940601,
+        "color": 0.2613556953179595,
+        "preposition": 0.24737945492662475,
+        "letter": 0.04122990915443746,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2498252969951083
+      },
+      "prediction_unique_counts": {
+        "command": 1,
+        "color": 1,
+        "preposition": 1,
+        "letter": 1,
+        "digit": 1,
+        "adverb": 1
+      }
+    }
+  },
+  {
+    "epoch": 13,
+    "train_loss": 2.1153716763498314,
+    "validation": {
+      "loss": 2.110583566769614,
+      "word_accuracy": 0.18914511996273004,
+      "balanced_token_accuracy": 0.15582986190933432,
+      "sentence_accuracy": 0.0,
+      "wer": 0.81085488003727,
+      "cer": 0.6113722784667961,
+      "inference_ms": 92.54915981849129,
+      "per_token_accuracy": {
+        "command": 0.25681341719077566,
+        "color": 0.23969252271139063,
+        "preposition": 0.25157232704402516,
+        "letter": 0.037037037037037035,
+        "digit": 0.09993011879804332,
+        "adverb": 0.2498252969951083
+      },
+      "prediction_unique_counts": {
+        "command": 1,
+        "color": 1,
+        "preposition": 1,
+        "letter": 1,
+        "digit": 1,
+        "adverb": 1
+      }
+    }
+  },
+  {
+    "epoch": 14,
+    "train_loss": 2.1123440323347076,
+    "validation": {
+      "loss": 2.1086474801176167,
+      "word_accuracy": 0.1880969019333799,
+      "balanced_token_accuracy": 0.15519732589057875,
+      "sentence_accuracy": 0.0,
+      "wer": 0.8119030980666201,
+      "cer": 0.592231296227959,
+      "inference_ms": 82.3473660375912,
+      "per_token_accuracy": {
+        "command": 0.23410202655485673,
+        "color": 0.2578616352201258,
+        "preposition": 0.24947589098532494,
+        "letter": 0.037037037037037035,
+        "digit": 0.10027952480782669,
+        "adverb": 0.2498252969951083
+      },
+      "prediction_unique_counts": {
+        "command": 2,
+        "color": 1,
+        "preposition": 1,
+        "letter": 2,
+        "digit": 1,
+        "adverb": 1
+      }
+    }
+  },
+  {
+    "epoch": 15,
+    "train_loss": 2.0016500138291864,
+    "validation": {
+      "loss": 2.943913759008977,
+      "word_accuracy": 0.2279291870486839,
+      "balanced_token_accuracy": 0.18628101332326566,
+      "sentence_accuracy": 0.0,
+      "wer": 0.7720708129513161,
+      "cer": 0.5741011118776774,
+      "inference_ms": 92.56593567409475,
+      "per_token_accuracy": {
+        "command": 0.2606568832983927,
+        "color": 0.3113207547169811,
+        "preposition": 0.30992313067784766,
+        "letter": 0.04437456324248777,
+        "digit": 0.1146051712089448,
+        "adverb": 0.32669461914744935
+      },
+      "prediction_unique_counts": {
+        "command": 4,
+        "color": 4,
+        "preposition": 3,
+        "letter": 5,
+        "digit": 8,
+        "adverb": 4
+      }
+    }
+  },
+  {
+    "epoch": 16,
+    "train_loss": 1.2077424969221489,
+    "validation": {
+      "loss": 4.561554818033422,
+      "word_accuracy": 0.21232238527836012,
+      "balanced_token_accuracy": 0.1765774886517488,
+      "sentence_accuracy": 0.0,
+      "wer": 0.7876776147216399,
+      "cer": 0.5915253421470631,
+      "inference_ms": 112.0379576520948,
+      "per_token_accuracy": {
+        "command": 0.263801537386443,
+        "color": 0.2854647099930119,
+        "preposition": 0.2889587700908456,
+        "letter": 0.0440251572327044,
+        "digit": 0.11390635918937805,
+        "adverb": 0.2777777777777778
+      },
+      "prediction_unique_counts": {
+        "command": 3,
+        "color": 4,
+        "preposition": 4,
+        "letter": 14,
+        "digit": 10,
+        "adverb": 4
+      }
+    }
+  },
+  {
+    "epoch": 17,
+    "train_loss": 0.5583731693628085,
+    "validation": {
+      "loss": 3.546418559417951,
+      "word_accuracy": 0.29146284649429305,
+      "balanced_token_accuracy": 0.24614641806802545,
+      "sentence_accuracy": 0.0006988120195667365,
+      "wer": 0.708537153505707,
+      "cer": 0.5147367914387023,
+      "inference_ms": 98.52024475897404,
+      "per_token_accuracy": {
+        "command": 0.34626135569531796,
+        "color": 0.40461215932914046,
+        "preposition": 0.33403214535290005,
+        "letter": 0.06114605171208945,
+        "digit": 0.18693221523410203,
+        "adverb": 0.41579315164220826
+      },
+      "prediction_unique_counts": {
+        "command": 4,
+        "color": 4,
+        "preposition": 4,
+        "letter": 22,
+        "digit": 10,
+        "adverb": 4
+      }
+    }
+  },
+  {
+    "epoch": 18,
+    "train_loss": 0.29903449707303975,
+    "validation": {
+      "loss": 3.1129228346294493,
+      "word_accuracy": 0.4132890752387608,
+      "balanced_token_accuracy": 0.3700264839243302,
+      "sentence_accuracy": 0.005241090146750524,
+      "wer": 0.5867109247612392,
+      "cer": 0.4051855536123991,
+      "inference_ms": 104.04687658945458,
+      "per_token_accuracy": {
+        "command": 0.49301187980433264,
+        "color": 0.6009783368273934,
+        "preposition": 0.47344514325646403,
+        "letter": 0.12368972746331237,
+        "digit": 0.3074772886093641,
+        "adverb": 0.4811320754716981
+      },
+      "prediction_unique_counts": {
+        "command": 4,
+        "color": 4,
+        "preposition": 4,
+        "letter": 24,
+        "digit": 10,
+        "adverb": 4
+      }
+    }
+  },
+  {
+    "epoch": 19,
+    "train_loss": 0.20740766450460327,
+    "validation": {
+      "loss": 3.2211560357874878,
+      "word_accuracy": 0.45632424877707894,
+      "balanced_token_accuracy": 0.39928846902708764,
+      "sentence_accuracy": 0.008735150244584208,
+      "wer": 0.543675751222921,
+      "cer": 0.364673416015531,
+      "inference_ms": 86.36331055241759,
+      "per_token_accuracy": {
+        "command": 0.5489168413696716,
+        "color": 0.6135569531795947,
+        "preposition": 0.42662473794549266,
+        "letter": 0.11250873515024458,
+        "digit": 0.38469601677148846,
+        "adverb": 0.6516422082459818
+      },
+      "prediction_unique_counts": {
+        "command": 4,
+        "color": 4,
+        "preposition": 4,
+        "letter": 25,
+        "digit": 10,
+        "adverb": 4
+      }
+    }
+  },
+  {
+    "epoch": 20,
+    "train_loss": 0.15792060282173231,
+    "validation": {
+      "loss": 3.4284575399893886,
+      "word_accuracy": 0.49062427207081294,
+      "balanced_token_accuracy": 0.44791665554904003,
+      "sentence_accuracy": 0.01781970649895178,
+      "wer": 0.5093757279291871,
+      "cer": 0.3506345564522599,
+      "inference_ms": 132.1717804679917,
+      "per_token_accuracy": {
+        "command": 0.560796645702306,
+        "color": 0.6523410202655485,
+        "preposition": 0.513277428371768,
+        "letter": 0.16177498252969952,
+        "digit": 0.41509433962264153,
+        "adverb": 0.640461215932914
+      },
+      "prediction_unique_counts": {
+        "command": 4,
+        "color": 4,
+        "preposition": 4,
+        "letter": 25,
+        "digit": 10,
+        "adverb": 4
+      }
+    }
+  }
+]
