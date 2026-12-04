@@ -6,7 +6,6 @@ This workspace contains a CPU-only sentence-level visual speech recognition pipe
 
 - `scripts/data-parser.py` builds the speaker-aware manifest from GRID `.mpg` videos and `.align` files.
 - `scripts/mediapipe_preprocess.py` extracts stable mouth ROIs from MediaPipe facial landmarks, converts frames to grayscale, resizes to `64x64`, and saves fixed-length normalized tensors.
-- `scripts/yolo_preprocess.py` remains available as the older YOLO-assisted preprocessing baseline.
 - `scripts/grid_augmentation.py` creates synthetic blur, dimming, and Gaussian-noise variants from processed tensors.
 - `scripts/trim_mediapipe_silence.py` removes leading/trailing silence with GRID alignment timestamps.
 - `scripts/vsr_model.py` defines the spatial CNN, motion convolution, bidirectional GRU, and six position-aware attention heads.
@@ -35,8 +34,6 @@ The experiment runner supports four modes:
 
 ```powershell
 & c:\fyp\vsr_env\Scripts\python.exe c:\fyp\scripts\data-parser.py
-& c:\fyp\vsr_env\Scripts\python.exe c:\fyp\scripts\yolo_preprocess.py
-& c:\fyp\vsr_env\Scripts\python.exe c:\fyp\scripts\yolo_validation.py --split val --limit 1 --max-frames 5
 & C:\fyp\vsr_env\Scripts\python.exe C:\fyp\scripts\mediapipe_preprocess.py --overwrite
 & C:\fyp\vsr_env\Scripts\python.exe C:\fyp\scripts\trim_mediapipe_silence.py
 & c:\fyp\vsr_env\Scripts\python.exe c:\fyp\scripts\grid_augmentation.py
